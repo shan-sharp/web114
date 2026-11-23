@@ -1,26 +1,83 @@
-<!-- Shan Sharp, November 15, 2026 -->
+<!-- Shan Sharp - November 22, 2026 -->
+
 <!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Calculate Average Weekly Gas</title>
-    <script src="gas.js" defer></script>
+  <title>Mood Switcher</title>
+  <script src="mood.js" defer></script>
+ <style>
+        
+   body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      transition: all 0.6s ease;
+      min-height: 100vh;
+      margin: 0;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 10px;
+    }
+
+    .mood-btn {
+      padding: 14px 24px;
+      margin: 8px;
+      font-size: 1.1rem;
+      font-weight: bold;
+      cursor: pointer;
+      border: none;
+      border-radius: 12px;
+    }
+
+    #quote {
+      margin-top: 40px;
+      font-size: 1.8rem;
+      font-weight: bold;
+    }
+    
+    section{
+        border-bottom: 4px solid #000;;
+    }
+ </style>
 </head>
+
 <body>
+ <h1> Project 7--DOM and JS</h1>
+  <section id="questions">
 
-    <header>
-        <h1>What is the purpose of a function?</h1>
-    </header>
+    <h2>JavaScript Questions</h2>
 
-    <main>
-        <section>
-            <h3>Functions are the main "building blocks" of a program. They allow code to be called many times without repetition, avoiding code duplication and making programs easier to maintain, test, read, and debug.</h3>
-            <blockquote>
-                <p>Click F12 to see the console messages.</p>
-            </blockquote>
-        </section>
-    </main>
+    <h3>1. Why is textContent safer than innerHTML?</h3>
+    <p><strong>Answer:</strong> textContent treats whatever string you assign as plain text, while innerHTML parses strings as HTML markup which can cause issues and break page structure.</p>
 
+    <h3>2. How are HTML elements connected to JavaScript variables using DOM selection?</h3>
+    <p><strong>Answer:</strong> js queries the DOM tree using document.querySelector() or document.getElementById() which return matching nodes in the documents so you can update their styles.</p>
+
+    <h3>3. What would happen to the text box with id="text" if I added this line to the code above it: </h3>
+    <p><code>text.textContent = "Hello!"</code></p>
+    <p><strong>Answer:</strong> The existing text would be replaced with "Hello!".</p>
+
+  </section>
+ 
+  <h2 id="title">Choose a Mood</h2>
+  <p>Click a mood to change the theme!</p>
+
+  <!--HTML attribute	Purpose
+    id="buttons"	Identifies the parent container
+    class="mood-btn"	Identifies all four mood buttons
+    data-mood="happy"	Stores the specific mood for each button
+    -->
+  <section id="buttons">
+    <button class="mood-btn" data-mood="happy">Happy</button>
+    <button class="mood-btn" data-mood="calm">Calm</button>
+    <button class="mood-btn" data-mood="angry">Angry</button>
+    <button class="mood-btn" data-mood="sleepy">Sleepy</button>
+  </section>
+
+  <p id="quote">No mood selected...</p>
+
+  
 </body>
 </html>
