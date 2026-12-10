@@ -1,83 +1,95 @@
-<!-- Shan Sharp - November 22, 2026 -->
+<!--Shan Sharp, 12/4/2026, Web 114-->
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Mood Switcher</title>
-  <script src="mood.js" defer></script>
- <style>
-        
-   body {
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 50px;
-      transition: all 0.6s ease;
-      min-height: 100vh;
-      margin: 0;
-    }
-
-    h1 {
-      font-size: 3rem;
-      margin-bottom: 10px;
-    }
-
-    .mood-btn {
-      padding: 14px 24px;
-      margin: 8px;
-      font-size: 1.1rem;
-      font-weight: bold;
-      cursor: pointer;
-      border: none;
-      border-radius: 12px;
-    }
-
-    #quote {
-      margin-top: 40px;
-      font-size: 1.8rem;
-      font-weight: bold;
-    }
-    
-    section{
-        border-bottom: 4px solid #000;;
-    }
- </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Javascript Blaster</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="javascriptgame.js" defer></script>
 </head>
 
 <body>
- <h1> Project 7--DOM and JS</h1>
-  <section id="questions">
 
-    <h2>JavaScript Questions</h2>
+  <main id="gameUnit">
+    <!--The article section is going to be for the main screen of the retro
+    game, I am thinking of like an old school large pac-man game arcade style, so I am using
+    main as the entire cabinet of the game unit and article as a way
+    to organize the html for the game screen itself which is what the
+    web page will look like.-->
+    <article id="gameScreen">
+      <h1>Javascript Blaster</h1>
+      <p id="gameDescription">Defeat old Javascript space ships
+        with your modern Javascript knowledge to save the planet!
+      </p>
+<!--This section will hold banner that is usually at the top of the screen
+that show the current score, top score, and round number. the span id="currentScoreValue
+with 0 set at the beginning will show up on the screen as 0 from the start
+instead of being blank and waiting for the user to play a round before a
+score pops up. That id will link to the js and update as the user plays."-->
+      <section id="scoreKeeper">
+        <div class="currentScore">
+            <span>Current Score:</span>
+            <span id="currentScoreValue">0</span>
+        </div>
+        <div class ="topScore">
+            <!--This span will start the score at 0 and increment up
+            with the help of js as the user earns a higher score-->
+            <span>Top Score:</span>
+            <span id="topScoreValue">0</span>
+        </div>
+        <div class="currentRound">
+            <!--This span will start the round at 1 and increment up as the
+            user plays more rounds of the game.-->
+            <span>Round:</span>
+            <span id="currentRoundValue">1</span>
+        </div>
 
-    <h3>1. Why is textContent safer than innerHTML?</h3>
-    <p><strong>Answer:</strong> textContent treats whatever string you assign as plain text, while innerHTML parses strings as HTML markup which can cause issues and break page structure.</p>
+        <!--I am using paragraph to create updates inside the scoreKeeper banner
+        section so it can update the user after each round of the score or 
+        other prompts-->
+        <p id="playerPrompt" class="playerStatus">Pick an answer to start!</p>
+      </section>
 
-    <h3>2. How are HTML elements connected to JavaScript variables using DOM selection?</h3>
-    <p><strong>Answer:</strong> js queries the DOM tree using document.querySelector() or document.getElementById() which return matching nodes in the documents so you can update their styles.</p>
+      <section id="gameStage">
+        <h2 id="roundLabel" class="stageTitle">Round 1!</h2>
+        <p id="gamePrompt" class="stageText">What does 10 % 3 evaluate
+            to in Javascript?
+        </p>
+      </section>
+      <!--I am using this section to create a container for the answer options
+      buttons. I am grouping them together so they can be styled the same
+      with css. Js will have the additional q's for the game.-->
+      <section id="answerChoices">
+        <button type="button" id="choiceOne" class="answerOption">0</button>
+        <button type="button" id="choiceTwo" class="answerOption">1</button>
+        <button type="button" id="choiceThree" class="answerOption">2</button>
+        <button type="button" id="choiceFour" class="answerOption">3</button>
+      </section>
 
-    <h3>3. What would happen to the text box with id="text" if I added this line to the code above it: </h3>
-    <p><code>text.textContent = "Hello!"</code></p>
-    <p><strong>Answer:</strong> The existing text would be replaced with "Hello!".</p>
-
-  </section>
- 
-  <h2 id="title">Choose a Mood</h2>
-  <p>Click a mood to change the theme!</p>
-
-  <!--HTML attribute	Purpose
-    id="buttons"	Identifies the parent container
-    class="mood-btn"	Identifies all four mood buttons
-    data-mood="happy"	Stores the specific mood for each button
-    -->
-  <section id="buttons">
-    <button class="mood-btn" data-mood="happy">Happy</button>
-    <button class="mood-btn" data-mood="calm">Calm</button>
-    <button class="mood-btn" data-mood="angry">Angry</button>
-    <button class="mood-btn" data-mood="sleepy">Sleepy</button>
-  </section>
-
-  <p id="quote">No mood selected...</p>
-
-  
+      <!--This section will create buttons for the user to navigate through
+      the game, so they can restart or go to next round.-->
+      <section id="controlButtons">
+        <button type="button" id="nextRound" class="gameControl">Next Round</button>
+        <button type="button" id="restartGame" class="gameControl">Restart Game</button>
+        <button type="button" id="endGame" class="gameControl">End Game</button>
+      </section>
+      <!--This will create a section that I want to pop up if the user
+      hits "end game." so I want it to look like a retro game that all the recent
+      scores show up on the screen at the end.-->
+      <section id="scoreSummary" class="scorePopup">
+        <h2 id="scoreTitle" class="scoreHeading">High Scores</h2>
+        <ul id="scoreList" class="scoreResults"></ul>
+        <p id="finalScores" class="highScores"></p>
+      </section>
+    </article>
+  </main>
 </body>
 </html>
+
+<!--I chose to make a trivia game because I wanted to do something
+interactive with a retro arcade game theme. I organized the html into
+sections for the game screen, scoreboard, questions, answer buttons, 
+and game controls so I could keep everything separated and connected
+easier to the different parts of my js page. -->

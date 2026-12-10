@@ -1,0 +1,163 @@
+/* Shan Sharp, 12/10/2026, Web 114 */
+
+/* I chose a black background and this font because I wanted
+the page to have an old arcade game look */
+body {
+  margin: 0;
+  padding: 20px;
+  background-color: black;
+  color: white;
+  font-family: "Courier New", monospace;
+}
+
+/* I used gameUnited as the outside border to make the game like an
+arcade cabinet */
+#gameUnit {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 20px;
+  background-color: navy;
+  border: 4px solid cyan;
+}
+
+/* I made the inside of the game screen darker to look like and old
+monitor */
+#gameScreen {
+  padding: 20px;
+  background-color: #101426;
+  border: 3px solid yellow;
+}
+
+h1 {
+  margin-top: 0;
+  text-align: center;
+  color: yellow;
+}
+
+#gameDescription {
+  text-align: center;
+  color: cyan;
+  margin-bottom: 20px;
+}
+
+/* I put the scores and round number together at the top like an
+arcade scoreboard*/
+#scoreKeeper {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px;
+  margin-bottom: 20px;
+  background-color: black;
+  border: 2px solid lime;
+}
+
+.currentScore,
+.topScore,
+.currentRound {
+  color: lime;
+  font-weight: bold;
+}
+
+.playerStatus {
+  margin-top: 10px;
+  margin-bottom: 0;
+  padding: 10px;
+  background-color: #181e38;
+  border: 2px solid white;
+  text-align: center;
+}
+
+/* I separated the question from te answer buttons so it's
+easier to read */
+#gameStage {
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: black;
+  border: 2px solid magenta;
+}
+
+.stageTitle {
+  margin-top: 0;
+  color: magenta;
+}
+
+.stageText {
+  margin-bottom: 0;
+  font-size: 20px;
+}
+
+/* I used a two column grid becuase I wanted the four answer
+options arranged evenly*/
+#answerChoices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.answerOption {
+  padding: 10px;
+  font-family: "Courier New", monospace;
+  font-size: 20px;
+  background-color: navy;
+  color: white;
+  border: 2px solid cyan;
+  cursor: pointer;
+}
+
+.answerOption:hover {
+  background-color: blue;
+  color: yellow;
+}
+
+/* I kept the game controls together so the player could find them*/
+#controlButtons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+.gameControl {
+  padding: 10px;
+  font-family: "Courier New", monospace;
+  background-color: yellow;
+  color: black;
+  border: 2px solid white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.gameControl:hover {
+  background-color: cyan;
+}
+
+/* I styled the final score box to look like the high score screen
+on an arcade game*/
+.scorePopup {
+  margin-top: 20px;
+  padding: 20px;
+  background-color: black;
+  border: 3px solid red;
+}
+
+.scoreHeading {
+  margin-top: 0;
+  text-align: center;
+  color: red;
+}
+
+.scoreResults {
+  padding-left: 20px;
+}
+
+.highScores {
+  text-align: center;
+  font-weight: bold;
+  color: yellow;
+}
+
+/* I chose a dark background with contrasting bright colors because I 
+wanted the screen to replicate an old arcade game screen. I used borders,
+padding, flexbox, and a two-column grid to organize and keep it easy
+to see. */
